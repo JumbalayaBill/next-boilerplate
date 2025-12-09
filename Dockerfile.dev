@@ -1,0 +1,19 @@
+# Development Dockerfile
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install basic tools
+RUN apk add --no-cache git bash curl
+
+# Copy package files
+COPY package.json package-lock.json* ./
+
+# Install dependencies
+RUN npm install
+
+# Expose Next.js dev server port
+EXPOSE 3000
+
+# Default command
+CMD ["npm", "run", "dev"]
